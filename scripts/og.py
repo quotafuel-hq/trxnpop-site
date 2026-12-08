@@ -70,7 +70,8 @@ def logo(draw, x, y, size=46):
     draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=POP)
 
 
-def make_image(out, title, eyebrow, footer="The Statement · trxnpop.com", accent_last=False):
+def make_image(out, title, eyebrow, footer="The Statement · trxnpop.com", accent_last=False,
+               cta="Book a 30-minute call →"):
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
 
@@ -97,7 +98,7 @@ def make_image(out, title, eyebrow, footer="The Statement · trxnpop.com", accen
 
     d.line((PAD + 10, H - PAD - 46, W - PAD - 10, H - PAD - 46), fill=RULE, width=2)
     d.text((PAD + 10, H - PAD - 4), footer, font=mono(24), fill=MUTED, anchor="ls")
-    d.text((W - PAD - 10, H - PAD - 4), "Free statement review →", font=mono(24), fill=POP_TEXT, anchor="rs")
+    d.text((W - PAD - 10, H - PAD - 4), cta, font=mono(24), fill=POP_TEXT, anchor="rs")
 
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, "PNG", optimize=True)

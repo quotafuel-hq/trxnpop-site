@@ -59,6 +59,10 @@ ORG = {
 }
 
 
+# Payments posts keep the statement-review CTA on their social image; Genius posts get the call CTA.
+PAYMENTS_TAGS = {"High-risk merchants", "Vertical SaaS", "Pricing", "Merchants"}
+
+
 def ld(obj):
     """JSON-LD script tag. Escapes </ so post text can't end the script early."""
     return ('<script type="application/ld+json">'
@@ -354,7 +358,8 @@ def main():
                footer="trxnpop.com", accent_last=True)
     make_image(OG_DIR / "blog.png", "The Statement: plain-English notes for small business.", "The Trxnpop blog")
     for p in posts:
-        make_image(OG_DIR / f"{p['slug']}.png", plain(p["h1"]), p["tag"])
+        make_image(OG_DIR / f"{p['slug']}.png", plain(p["h1"]), p["tag"],
+                   cta="Free statement review →" if p["tag"] in PAYMENTS_TAGS else "Book a 30-minute call →")
     make_icons(SITE)
     inds = load_industries(INDUSTRIES)
     for i in inds:
