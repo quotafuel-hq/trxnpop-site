@@ -70,8 +70,16 @@ def industry_body(i, inds, index, calendly):
         r'<section id="how".*?</section>',
         r'<section class="proof".*?</section>',
         r'<section id="faq".*?</section>',
-        r'<section class="cta-band".*?</section>',
     )]
+    shared.append(f"""<section class="cta-band" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div>
+        <h2 id="cta-title">A full sales team for less than one hire.</h2>
+        <p>30 minutes. We'll show you who we'd go after in your market and what we'd say.</p>
+      </div>
+      <a class="btn" href="{calendly}">Book a call {ARROW}</a>
+    </div>
+  </section>""")
     others = "\n".join(
         f'        <a href="/{o["slug"]}/"><b>{e(o["short"])}</b><span>{e(o["head"])}</span></a>'
         for o in inds if o["slug"] != i["slug"])
@@ -102,6 +110,22 @@ def industry_body(i, inds, index, calendly):
   </section>
 """
     tail = f"""
+  <section aria-labelledby="pay-title" style="padding-top:24px">
+    <div class="wrap">
+      <div class="payments-box reveal">
+        <div>
+          <p class="eyebrow">From your payments partner</p>
+          <h2 id="pay-title">Trxnpop is a payments company first.</h2>
+          <p>Genius is how we help our clients grow. Card processing is our core business: lower rates, fewer junk fees, cash discount programs and stable accounts for hard-to-place businesses. Send us a statement and we'll show you what you're really paying, free.</p>
+        </div>
+        <div class="actions">
+          <a class="btn ghost" href="/#contact" data-type="Payments: statement review">Free statement review</a>
+          <a class="btn ghost" href="/#payments">Our payments services {ARROW}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section aria-labelledby="others-title">
     <div class="wrap">
       <div class="sec-head reveal"><h2 id="others-title">Other businesses we work with.</h2><p>Same team, tuned to each market.</p></div>
