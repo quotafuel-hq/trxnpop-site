@@ -49,12 +49,12 @@ ORG = {
     "url": f"{BASE}/",
     "logo": {"@type": "ImageObject", "url": LOGO, "width": 512, "height": 512},
     "email": "hello@trxnpop.com",
-    "description": ("Trxnpop runs Trxnpop Genius, a done-for-you AI sales and marketing team for "
-                    "contractors, staffing firms, MSPs and professional services firms, and offers "
-                    "payment processing reviews as a value-add."),
-    "knowsAbout": ["Outbound sales", "B2B lead generation", "Cold email", "LinkedIn outreach",
-                   "Content marketing and SEO", "AI sales agents", "Payment processing",
-                   "Credit card processing fees"],
+    "description": ("Trxnpop is a payments company. It lowers card processing costs, places and keeps "
+                    "merchant accounts (including high-risk), and helps clients grow with Trxnpop Genius, "
+                    "a done-for-you sales and marketing team run by AI."),
+    "knowsAbout": ["Payment processing", "Credit card processing fees", "Merchant accounts",
+                   "High-risk merchant accounts", "Cash discount programs", "Chargebacks",
+                   "Outbound sales", "B2B lead generation", "AI sales agents"],
     "areaServed": "US",
 }
 
@@ -310,7 +310,7 @@ def home_og(index):
             + f'<meta property="og:locale" content="en_US">\n'
             f'<meta name="twitter:title" content="{e(title)}">\n'
             f'<meta name="twitter:description" content="{e(desc)}">\n'
-            + og_tags(f"{BASE}/og/home.png", "Trxnpop Genius: a full sales team, run by AI.")
+            + og_tags(f"{BASE}/og/home.png", "Trxnpop: payments that cost less, plus a team that brings you customers.")
             + ICONS
             + ld({"@context": "https://schema.org", "@graph": [
                 ORG,
@@ -319,9 +319,9 @@ def home_og(index):
                 {"@type": "ProfessionalService", "@id": f"{BASE}/#service", "name": "Trxnpop",
                  "url": f"{BASE}/", "image": f"{BASE}/og/home.png", "email": "hello@trxnpop.com",
                  "areaServed": "US", "parentOrganization": {"@id": f"{BASE}/#org"},
-                 "serviceType": ["Done-for-you AI sales team", "Outbound prospecting and cold email",
-                                 "LinkedIn outreach", "Blog content and SEO",
-                                 "Merchant statement reviews"]}]}))
+                 "serviceType": ["Payment processing", "Merchant statement reviews",
+                                 "High-risk merchant accounts", "Cash discount and surcharging programs",
+                                 "Done-for-you AI sales team"]}]}))
 
 
 def industry_page(i, inds, index, parts):
@@ -350,7 +350,7 @@ def main():
     parts = shell_parts(index)
 
     # Social preview images (1200x630) for the homepage, blog index and each post.
-    make_image(OG_DIR / "home.png", "A full sales team, run by AI.", "Trxnpop Genius",
+    make_image(OG_DIR / "home.png", "Payments that cost less. Growth that comes with it.", "Payment processing + growth",
                footer="trxnpop.com", accent_last=True)
     make_image(OG_DIR / "blog.png", "The Statement: plain-English notes for small business.", "The Trxnpop blog")
     for p in posts:
