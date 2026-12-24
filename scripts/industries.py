@@ -116,7 +116,7 @@ def industry_body(i, inds, index, calendly):
         <div>
           <p class="eyebrow">From your payments partner</p>
           <h2 id="pay-title">Trxnpop is a payments company first.</h2>
-          <p>Genius is how we help our clients grow. Card processing is our core business: lower rates, fewer junk fees, cash discount programs and stable accounts for hard-to-place businesses. Send us a statement and we'll show you what you're really paying, free.</p>
+          <p>Genius is how we help our clients grow. Card processing is our core business: lower rates, fewer junk fees, cash discount programs and stable accounts for hard-to-place businesses. Happy to show you what you're really paying from one statement, free.</p>
         </div>
         <div class="actions">
           <a class="btn ghost" href="/#contact" data-type="Payments: statement review">Free statement review</a>
